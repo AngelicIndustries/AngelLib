@@ -46,6 +46,7 @@ public class Config {
     public static boolean terminalDepLoaderProgress = true;
     public static boolean fixEtFuturumBoatRendering = false;
     public static boolean fixEntityDismembermentEmptyParts = true;
+    public static boolean salutationChatHooks = true;
     public static boolean persistCataloguePreferences = true;
     public static CatalogueSortOrder catalogueSortOrder = CatalogueSortOrder.FAVOURITES_FIRST;
     public static boolean catalogueConfigsOnly = false;
@@ -206,6 +207,12 @@ public class Config {
                 true,
                 "Prevent Entity Dismemberment crashes on empty model parts, such as SmartMoving/SmartRender's "
                     + "player joints. Skip empty parts while keeping their non-empty descendants.");
+
+            salutationChatHooks = config.getBoolean(
+                "salutationChatHooks",
+                Categories.miscTweaks,
+                true,
+                "Run other mods' chat key handling, such as Minemoticon's emoji suggestions, in Salutation's chat screens.");
 
             loadCataloguePreferences();
 

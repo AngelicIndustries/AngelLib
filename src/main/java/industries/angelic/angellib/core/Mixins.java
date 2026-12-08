@@ -125,6 +125,14 @@ public class Mixins extends AngelMixins {
             .modid("lotr")
             .phase(Phase.EARLY)
             .build();
+        registry.mixin("FeatureChatKeyPassThrough$MixinGuiChat")
+            .side(Side.CLIENT)
+            .phase(Phase.EARLY)
+            .build();
+        registry.mixin("FeatureChatKeyPassThrough$MixinGuiSleepMP")
+            .side(Side.CLIENT)
+            .phase(Phase.EARLY)
+            .build();
         registry.mixin("MixinNetworkSystemPortUnification")
             .phase(Phase.EARLY)
             .side(Side.SERVER)
@@ -238,6 +246,16 @@ public class Mixins extends AngelMixins {
             .side(Side.CLIENT)
             .modid("serverutilities")
             .extraModid("ServerUtilities")
+            .phase(Phase.LATE)
+            .build();
+        registry.mixin("MixinChatScreen")
+            .side(Side.CLIENT)
+            .modid("salutation")
+            .phase(Phase.LATE)
+            .build();
+        registry.mixin("MixinMPChatScreen")
+            .side(Side.CLIENT)
+            .modid("salutation")
             .phase(Phase.LATE)
             .build();
         registry.mixin("MixinVoiceHandler")

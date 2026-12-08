@@ -43,6 +43,10 @@ dependencies {
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:GTNHLib:0.12.15:dev")
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:GTNH-Web-Map:0.4-beta-1:dev")
     runtimeOnlyNonPublishable("com.clear.clearmybackground:clearmybackground:1.0.4-1.7.10:dev")
+    runtimeOnlyNonPublishable(rfg.deobf("maven.modrinth:carbon-config:jHDiwI2a")) // 1.7.10-2.0.3, needed by Salutation
+    runtimeOnlyNonPublishable("industries.angelic.minemoticon:minemoticon:9ee9760-snapshot:dev") {
+        exclude group: "industries.angelic.angellib", module: "AngelLib"
+    }
 
     // Compilation + runtime
     devOnlyNonPublishable("com.github.GTNewHorizons:Angelica:2.2.51:dev")
@@ -50,6 +54,7 @@ dependencies {
     devOnlyNonPublishable("com.falsepattern:falsepatternlib-mc1.7.10:1.12.2:dev")
     devOnlyNonPublishable("com.github.GTNewHorizons:ServerUtilities:2.5.10:dev")
     devOnlyNonPublishable("ganymedes01.etfuturum:Et-Futurum-Requiem:2.7.8-GTNH:dev")
+    devOnlyNonPublishable(rfg.deobf("curse.maven:salutation-1336558:8021658")) // 1.7.10-1.0.2
 
 
     // Pure compile
