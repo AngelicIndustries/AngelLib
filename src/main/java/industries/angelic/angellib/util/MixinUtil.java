@@ -7,6 +7,11 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * @deprecated Use UniMixins' builders ({@code com.gtnewhorizon.gtnhmixins.builders.IMixins} and {@code ITargetMod}),
+ *             as AngelLib's own {@code core.Mixins} does. Their early mixins can target other mods by coremod or class.
+ */
+@Deprecated
 public class MixinUtil {
 
     public enum Phase {

@@ -3,6 +3,8 @@ package industries.angelic.angellib.core;
 import java.util.List;
 import java.util.Set;
 
+import com.gtnewhorizon.gtnhmixins.builders.IMixins;
+
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 import industries.angelic.angellib.AngelLib;
 
@@ -17,6 +19,6 @@ public class EarlyMixinLoader extends AngelEarlyMixinLoader {
 
     @Override
     public List<String> getMixins(Set<String> loadedCoreMods) {
-        return Mixins.getEarlyMixinsForLoader();
+        return IMixins.getEarlyMixins(Mixins.class, loadedCoreMods);
     }
 }

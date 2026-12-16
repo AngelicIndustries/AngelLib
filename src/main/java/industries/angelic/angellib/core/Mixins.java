@@ -1,275 +1,130 @@
 package industries.angelic.angellib.core;
 
-import industries.angelic.angellib.util.MiscUtil.Side;
-import industries.angelic.angellib.util.MixinUtil;
-import industries.angelic.angellib.util.MixinUtil.Phase;
+import com.gtnewhorizon.gtnhmixins.builders.IBaseTransformer.Phase;
+import com.gtnewhorizon.gtnhmixins.builders.IMixins;
+import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 
-public class Mixins extends AngelMixins {
+public enum Mixins implements IMixins {
 
-    private static final Mixins INSTANCE = new Mixins();
+    // Minecraft
+    ACCESSORS(new MixinBuilder("Accessors to vanilla and Forge internals").setPhase(Phase.EARLY)
+        .addCommonMixins(
+            "minecraftforge.AccessorDimensionManager",
+            "minecraft.AccessorMinecraftServer",
+            "minecraft.AccessorS00PacketServerInfo",
+            "minecraft.AccessorNetHandlerStatusServer",
+            "minecraft.AccessorC00Handshake")
+        .addClientMixins("minecraft.AccessorGuiScreen")
+        .addServerMixins("minecraft.AccessorNetworkSystem")),
+    SESSION_TOKEN_OVERRIDE(new MixinBuilder("Override the session's access token").setPhase(Phase.EARLY)
+        .addClientMixins("minecraft.SessionAccessTokenOverrideMixin")),
+    GUI_OPEN_LOGGER(new MixinBuilder("Log the screens that open").setPhase(Phase.EARLY)
+        .addClientMixins("minecraft.MixinMinecraftGuiOpenLogger")),
+    SOUND_RADIUS(new MixinBuilder("Give sounds their own hearing distance").setPhase(Phase.EARLY)
+        .addClientMixins("minecraft.MixinSoundManager", "minecraft.MixinSourceLWJGLOpenAL")),
+    PASSIVE_MOB_DAMAGE(new MixinBuilder("Let listed passive mobs deal damage").setPhase(Phase.EARLY)
+        .addCommonMixins("minecraft.EntityLivingBaseMixin")),
+    JAR_DISCOVERER(new MixinBuilder("Survive mod classes FML cannot parse").setPhase(Phase.EARLY)
+        .setApplyIf(EarlyMixinConfig::enableJarDiscovererMixin)
+        .addCommonMixins("fml.MixinJarDiscoverer")),
+    ANIMATED_ICON(new MixinBuilder("Animated server icons").setPhase(Phase.EARLY)
+        .addCommonMixins("minecraft.FeatureAnimatedIcon$MixinPacketBuffer")
+        .addClientMixins(
+            "minecraft.FeatureAnimatedIcon$MixinServerData",
+            "minecraft.FeatureAnimatedIcon$MixinOldServerPinger",
+            "minecraft.FeatureAnimatedIcon$MixinServerListEntryNormal")
+        .addServerMixins("minecraft.FeatureAnimatedIcon$MixinMinecraftServer")),
+    SERVER_ADDRESS(new MixinBuilder("Accept server addresses with a scheme or a path").setPhase(Phase.EARLY)
+        .addClientMixins("minecraft.MixinServerAddress")),
+    SERVER_LIST_REORDER(new MixinBuilder("Reorder the server list").setPhase(Phase.EARLY)
+        .addClientMixins(
+            "minecraft.FeatureServerListReorder$MixinGuiMultiplayer",
+            "minecraft.FeatureServerListReorder$MixinServerListEntryNormal")),
+    EXTRA_PING_DATA(new MixinBuilder("Extra data in server pings").setPhase(Phase.EARLY)
+        .addCommonMixins(
+            "minecraft.FeatureExtraPingData$NetHandlerStatusServerMixin",
+            "minecraft.FeatureExtraPingData$ServerStatusResponseSerializerMixin",
+            "minecraft.FeatureExtraPingData$MixinServerStatusResponse",
+            "minecraft.FeatureExtraPingData$MixinNetHandlerHandshakeTCP",
+            "minecraft.FeatureExtraPingData$MixinNetworkManager")
+        .addClientMixins(
+            "minecraft.FeatureExtraPingData$MixinFMLClientHandler",
+            "minecraft.FeatureExtraPingData$MixinOldServerPinger")),
+    FISHING_LOOT(new MixinBuilder("Fishing loot tables").setPhase(Phase.EARLY)
+        .addCommonMixins("minecraft.FeatureFishingLoot$MixinEntityFishHook")),
+    LOTR_FISHING_LOOT(new MixinBuilder("Fishing loot tables for LOTR's fishing").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.LOTR)
+        .addCommonMixins(
+            "lotr.FeatureFishingLoot$MixinLOTREntityFishHook",
+            "lotr.FeatureFishingLoot$MixinLOTRFishing")),
+    CHAT_KEY_PASS_THROUGH(new MixinBuilder("Pass keys through chat screens").setPhase(Phase.EARLY)
+        .addClientMixins(
+            "minecraft.FeatureChatKeyPassThrough$MixinGuiChat",
+            "minecraft.FeatureChatKeyPassThrough$MixinGuiSleepMP")),
+    PORT_UNIFICATION(new MixinBuilder("Serve more than Minecraft on the game port").setPhase(Phase.EARLY)
+        .addServerMixins("minecraft.MixinNetworkSystemPortUnification")),
+    IPV6(new MixinBuilder("IPv6 addresses in bans, logins and LAN games").setPhase(Phase.EARLY)
+        .addClientMixins(
+            "minecraft.FeatureIpv6Lan$MixinThreadLanServerPing",
+            "minecraft.FeatureIpv6Lan$MixinThreadLanServerFind",
+            "minecraft.FeatureIpv6Lan$MixinLanServerList")
+        .addServerMixins(
+            "minecraft.MixinBanListIpv6",
+            "minecraft.MixinEntityPlayerMPIpv6",
+            "minecraft.MixinNetHandlerLoginServerIpv6",
+            "minecraft.MixinCommandBanIpIpv6",
+            "minecraft.MixinCommandPardonIpIpv6")),
+    REMOVE_INFO_BUTTON(new MixinBuilder("Remove the info button from FML's mod list").setPhase(Phase.LATE)
+        .addClientMixins("fml.MixinRemoveInfoButton")),
+
+    // Other mods
+    MODULAR_UI_2(new MixinBuilder("ModularUI 2 panels that know their screen").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.MODULAR_UI_2)
+        .addClientMixins("modularui2.AccessorWidget", "modularui2.MixinModularPanel")),
+    ENTITY_DISMEMBERMENT(new MixinBuilder("Dismember models without boxes").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.ENTITY_DISMEMBERMENT)
+        .addClientMixins("entdis.MixinEntityHelper")),
+    ET_FUTURUM_BOATS(new MixinBuilder("Draw Et Futurum's boats in order under Angelica").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.ET_FUTURUM)
+        .addClientMixins("etfuturum.MixinNewBoatRenderer")),
+    ENDER_IO_INFO_BUTTON(new MixinBuilder("Remove the info button from EnderCore's mod list").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.ENDER_IO)
+        .addClientMixins("enderio.MixinGuiEnhancedModList")),
+    CATALOGUE(new MixinBuilder("Catalogue's mod list background and preferences").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CATALOGUE)
+        .addClientMixins(
+            "catalogue.MixinCatalogueModListScreenBackground",
+            "catalogue.MixinCatalogueModListScreenPreferences")),
+    CLEAR_MY_BACKGROUND(new MixinBuilder("Clear My Background's panorama").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CLEAR_MY_BACKGROUND)
+        .addClientMixins("clearmybackground.MixinClientHelper")),
+    SONIC_VISUALS(new MixinBuilder("Keep Sonic Visuals' effect lifetimes valid").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.SONIC_VISUALS)
+        .addClientMixins("sonicvisuals.MixinVisualManager")),
+    BETTER_QUESTING(new MixinBuilder("Better Questing's player portraits with modern skins").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.BETTER_QUESTING)
+        .addClientMixins("betterquesting.MixinEntityPlayerPreview", "betterquesting.MixinPanelPlayerPortrait")),
+    LOTR_MAP(new MixinBuilder("LOTR's map").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.LOTR)
+        .addClientMixins("lotr.MixinLOTRGuiMap")),
+    SERVER_UTILITIES(new MixinBuilder("Server Utilities' tab list faces with modern skins").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.SERVER_UTILITIES)
+        .addClientMixins("serverutilities.MixinModernTabRenderer")),
+    SALUTATION(new MixinBuilder("Run other mods' chat key hooks in Salutation's chat").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.SALUTATION)
+        .addClientMixins("salutation.MixinChatScreen", "salutation.MixinMPChatScreen")),
+    SERVER_TOOLS(new MixinBuilder("ServerTools' name formatting without a server").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.SERVER_TOOLS)
+        .addCommonMixins("ServerTools.MixinVoiceHandler"));
+
+    private final MixinBuilder builder;
+
+    Mixins(MixinBuilder builder) {
+        this.builder = builder;
+    }
 
     @Override
-    protected void registerMixins(MixinUtil.Registry registry) {
-        // Minecraft Accessors
-        registry.mixin("AccessorDimensionManager")
-            .modid("minecraftforge")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("AccessorGuiScreen")
-            .side(Side.CLIENT)
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("AccessorMinecraftServer")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("AccessorS00PacketServerInfo")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("AccessorNetHandlerStatusServer")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("AccessorC00Handshake")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("AccessorNetworkSystem")
-            .phase(Phase.EARLY)
-            .side(Side.SERVER)
-            .build();
-        registry.mixin("SessionAccessTokenOverrideMixin")
-            .phase(Phase.EARLY)
-            .side(Side.CLIENT)
-            .build();
-        registry.mixin("MixinMinecraftGuiOpenLogger")
-            .phase(Phase.EARLY)
-            .side(Side.CLIENT)
-            .build();
-        registry.mixin("MixinSoundManager")
-            .phase(Phase.EARLY)
-            .side(Side.CLIENT)
-            .build();
-        registry.mixin("MixinSourceLWJGLOpenAL")
-            .phase(Phase.EARLY)
-            .side(Side.CLIENT)
-            .build();
-
-        // Minecraft Mixins
-        registry.mixin("EntityLivingBaseMixin")
-            .phase(Phase.EARLY)
-            .build();
-        if (EarlyMixinConfig.enableJarDiscovererMixin()) {
-            registry.mixin("MixinJarDiscoverer")
-                .modid("fml")
-                .phase(Phase.EARLY)
-                .build();
-        }
-        registry.mixin("FeatureAnimatedIcon$MixinMinecraftServer")
-            .side(Side.SERVER)
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureAnimatedIcon$MixinServerData")
-            .side(Side.CLIENT)
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureAnimatedIcon$MixinOldServerPinger")
-            .side(Side.CLIENT)
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureAnimatedIcon$MixinServerListEntryNormal")
-            .side(Side.CLIENT)
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("MixinServerAddress")
-            .side(Side.CLIENT)
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureServerListReorder$MixinGuiMultiplayer")
-            .side(Side.CLIENT)
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureServerListReorder$MixinServerListEntryNormal")
-            .side(Side.CLIENT)
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureAnimatedIcon$MixinPacketBuffer")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureExtraPingData$NetHandlerStatusServerMixin")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureExtraPingData$ServerStatusResponseSerializerMixin")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureExtraPingData$MixinServerStatusResponse")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureExtraPingData$MixinFMLClientHandler")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureExtraPingData$MixinOldServerPinger")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureExtraPingData$MixinNetHandlerHandshakeTCP")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureExtraPingData$MixinNetworkManager")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureFishingLoot$MixinEntityFishHook")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureFishingLoot$MixinLOTREntityFishHook")
-            .modid("lotr")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureFishingLoot$MixinLOTRFishing")
-            .modid("lotr")
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureChatKeyPassThrough$MixinGuiChat")
-            .side(Side.CLIENT)
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("FeatureChatKeyPassThrough$MixinGuiSleepMP")
-            .side(Side.CLIENT)
-            .phase(Phase.EARLY)
-            .build();
-        registry.mixin("MixinNetworkSystemPortUnification")
-            .phase(Phase.EARLY)
-            .side(Side.SERVER)
-            .build();
-
-        // IPv6 support for vanilla IP handling
-        registry.mixin("MixinBanListIpv6")
-            .phase(Phase.EARLY)
-            .side(Side.SERVER)
-            .build();
-        registry.mixin("MixinEntityPlayerMPIpv6")
-            .phase(Phase.EARLY)
-            .side(Side.SERVER)
-            .build();
-        registry.mixin("MixinNetHandlerLoginServerIpv6")
-            .phase(Phase.EARLY)
-            .side(Side.SERVER)
-            .build();
-        registry.mixin("MixinCommandBanIpIpv6")
-            .phase(Phase.EARLY)
-            .side(Side.SERVER)
-            .build();
-        registry.mixin("MixinCommandPardonIpIpv6")
-            .phase(Phase.EARLY)
-            .side(Side.SERVER)
-            .build();
-        registry.mixin("FeatureIpv6Lan$MixinThreadLanServerPing")
-            .phase(Phase.EARLY)
-            .side(Side.CLIENT)
-            .build();
-        registry.mixin("FeatureIpv6Lan$MixinThreadLanServerFind")
-            .phase(Phase.EARLY)
-            .side(Side.CLIENT)
-            .build();
-        registry.mixin("FeatureIpv6Lan$MixinLanServerList")
-            .phase(Phase.EARLY)
-            .side(Side.CLIENT)
-            .build();
-
-        // Other Accessors
-        registry.mixin("AccessorWidget")
-            .side(Side.CLIENT)
-            .modid("modularui2")
-            .phase(Phase.LATE)
-            .build();
-
-        // Other mixins
-        registry.mixin("MixinEntityHelper")
-            .side(Side.CLIENT)
-            .modid("entdis")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinNewBoatRenderer")
-            .side(Side.CLIENT)
-            .modid("etfuturum")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinGuiEnhancedModList")
-            .side(Side.CLIENT)
-            .modid("enderio")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinRemoveInfoButton")
-            .side(Side.CLIENT)
-            .modid("fml")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinModularPanel")
-            .side(Side.CLIENT)
-            .modid("modularui2")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinCatalogueModListScreenBackground")
-            .side(Side.CLIENT)
-            .modid("catalogue")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinCatalogueModListScreenPreferences")
-            .side(Side.CLIENT)
-            .modid("catalogue")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinClientHelper")
-            .side(Side.CLIENT)
-            .modid("clearmybackground")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinVisualManager")
-            .side(Side.CLIENT)
-            .modid("sonicvisuals")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinEntityPlayerPreview")
-            .side(Side.CLIENT)
-            .modid("betterquesting")
-            .extraModid("BetterQuesting")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinPanelPlayerPortrait")
-            .side(Side.CLIENT)
-            .modid("betterquesting")
-            .extraModid("BetterQuesting")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinLOTRGuiMap")
-            .side(Side.CLIENT)
-            .modid("lotr")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinModernTabRenderer")
-            .side(Side.CLIENT)
-            .modid("serverutilities")
-            .extraModid("ServerUtilities")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinChatScreen")
-            .side(Side.CLIENT)
-            .modid("salutation")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinMPChatScreen")
-            .side(Side.CLIENT)
-            .modid("salutation")
-            .phase(Phase.LATE)
-            .build();
-        registry.mixin("MixinVoiceHandler")
-            .side(Side.BOTH)
-            .modid("ServerTools")
-            .phase(Phase.LATE)
-            .build();
-    }
-
-    public static java.util.List<String> getEarlyMixinsForLoader() {
-        return INSTANCE.getEarlyMixins();
-    }
-
-    public static java.util.List<String> getLateMixinsForLoader(java.util.Set<String> loadedCoreMods) {
-        return INSTANCE.getLateMixins(loadedCoreMods);
+    public MixinBuilder getBuilder() {
+        return builder;
     }
 }

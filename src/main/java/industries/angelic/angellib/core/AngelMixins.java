@@ -5,6 +5,8 @@ import java.util.Set;
 
 import industries.angelic.angellib.util.MixinUtil;
 
+/** @deprecated Use UniMixins' builders, see {@link MixinUtil}. */
+@Deprecated
 public abstract class AngelMixins {
 
     private final MixinUtil.Registry registry = new MixinUtil.Registry();
