@@ -44,9 +44,6 @@ dependencies {
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:GTNH-Web-Map:0.4-beta-1:dev")
     runtimeOnlyNonPublishable("com.clear.clearmybackground:clearmybackground:1.0.4-1.7.10:dev")
     runtimeOnlyNonPublishable(rfg.deobf("maven.modrinth:carbon-config:jHDiwI2a")) // 1.7.10-2.0.3, needed by Salutation
-    runtimeOnlyNonPublishable("industries.angelic.minemoticon:minemoticon:9ee9760-snapshot:dev") {
-        exclude group: "industries.angelic.angellib", module: "AngelLib"
-    }
 
     // Compilation + runtime
     devOnlyNonPublishable("com.github.GTNewHorizons:Angelica:2.2.54:dev")
