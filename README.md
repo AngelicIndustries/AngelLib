@@ -92,6 +92,7 @@ The JSON has top-level `fish`, `junk`, and `treasure` lists. Each entry uses van
 ```
 
 ## Patches
+* Players joining a server at the same moment no longer get kicked with "Internal server error".
 * Removal of [EnderCore](https://www.curseforge.com/minecraft/mc-mods/endercore) / [HodgePodge](https://github.com/GTNewHorizons/Hodgepodge) Info Button in the mod list screen.
 * [LOTR](https://www.curseforge.com/minecraft/mc-mods/the-lord-of-the-rings-mod-legacy) map player face modern skin support.
 * [Better Questing](https://github.com/GTNewHorizons/BetterQuesting) modern skin support.

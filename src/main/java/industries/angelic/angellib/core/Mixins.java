@@ -27,6 +27,11 @@ public enum Mixins implements IMixins {
     JAR_DISCOVERER(new MixinBuilder("Survive mod classes FML cannot parse").setPhase(Phase.EARLY)
         .setApplyIf(EarlyMixinConfig::enableJarDiscovererMixin)
         .addCommonMixins("fml.MixinJarDiscoverer")),
+    FML_HANDSHAKE(new MixinBuilder("Don't mix up players joining at the same moment").setPhase(Phase.EARLY)
+        .addCommonMixins(
+            "fml.MixinFMLNetworkHandler",
+            "fml.MixinHandshakeCompletionHandler",
+            "fml.MixinFMLHandshakeServerState")),
     ANIMATED_ICON(new MixinBuilder("Animated server icons").setPhase(Phase.EARLY)
         .addCommonMixins("minecraft.FeatureAnimatedIcon$MixinPacketBuffer")
         .addClientMixins(
