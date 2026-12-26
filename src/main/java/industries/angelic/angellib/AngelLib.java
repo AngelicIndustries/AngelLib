@@ -19,7 +19,7 @@ import industries.angelic.angellib.varinstances.VarInstanceServer;
 
 @Mod(
     modid = AngelLib.MODID,
-    version = Tags.VERSION,
+    version = Tags.FML_VERSION,
     name = "AngelLib",
     acceptedMinecraftVersions = "[1.7.10]",
     acceptableRemoteVersions = "*",

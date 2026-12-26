@@ -1,4 +1,5 @@
 import com.gtnewhorizons.gtnhgradle.GTNHGradlePlugin
+import com.gtnewhorizons.retrofuturagradle.MinecraftExtension
 import com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
@@ -11,6 +12,20 @@ import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.jvm.tasks.Jar
+
+// Forge compares a hash starting with a letter below every release. Keep the artifact version
+// intact and give Forge the last release plus the build identifier for snapshots.
+val buildVersion = extensions.extraProperties["modVersion"].toString()
+val forgeVersion = if (buildVersion.matches(Regex("""[0-9a-fA-F]{7,}-snapshot.*"""))) {
+    val release = providers.exec {
+        commandLine("git", "describe", "--tags", "--abbrev=0", "--match", "[0-9]*.[0-9]*.[0-9]*")
+        isIgnoreExitValue = true
+    }.standardOutput.asText.get().trim().ifEmpty { "1.0.4" }
+    "$release+$buildVersion"
+} else {
+    buildVersion
+}
+extensions.getByType<MinecraftExtension>().injectedTags.put("FML_VERSION", forgeVersion)
 
 val angelicMavenName = "Angelic Maven"
 val angelicMavenUrl = uri("https://maven.angelic.industries/releases")
