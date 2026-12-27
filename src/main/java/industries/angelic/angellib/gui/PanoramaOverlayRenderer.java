@@ -1,5 +1,7 @@
 package industries.angelic.angellib.gui;
 
+import java.util.function.BooleanSupplier;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
@@ -12,8 +14,14 @@ import industries.angelic.angellib.Config;
 public final class PanoramaOverlayRenderer {
 
     private static final GradientRenderer GRADIENT_RENDERER = new GradientRenderer();
+    private static BooleanSupplier gradientEnabled = () -> Config.milkyPanorama;
 
     private PanoramaOverlayRenderer() {}
+
+    /** Use the active menu's live gradient preference without changing the saved AngelLib setting. */
+    public static void setGradientEnabledProvider(BooleanSupplier provider) {
+        gradientEnabled = provider == null ? () -> Config.milkyPanorama : provider;
+    }
 
     /**
      * Draws the vanilla title screen's white-to-black panorama gradient when enabled.
@@ -31,7 +39,7 @@ public final class PanoramaOverlayRenderer {
      * @return {@code true} when the configured overlay was drawn
      */
     public static boolean drawMilkyPanorama(int width, int height) {
-        if (!Config.milkyPanorama) {
+        if (!gradientEnabled.getAsBoolean()) {
             return false;
         }
         GRADIENT_RENDERER.draw(width, height);
