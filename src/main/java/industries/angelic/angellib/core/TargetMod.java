@@ -11,6 +11,8 @@ public enum TargetMod implements ITargetMod {
         .setTargetClass("betterquesting.api2.utils.EntityPlayerPreview")),
     CATALOGUE(new TargetModBuilder().setModId("catalogue")),
     CLEAR_MY_BACKGROUND(new TargetModBuilder().setModId("clearmybackground")),
+    ENDLESS_IDS(new TargetModBuilder().setModId("endlessids")
+        .setCoreModClass("com.falsepattern.endlessids.asm.EndlessIDsCore")),
     ENDER_IO(new TargetModBuilder().setModId("enderio")),
     ENTITY_DISMEMBERMENT(new TargetModBuilder().setModId("entdis")),
     ET_FUTURUM(new TargetModBuilder().setModId("etfuturum")),

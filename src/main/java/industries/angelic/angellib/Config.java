@@ -43,6 +43,7 @@ public class Config {
 
     public static boolean disableEnderCoreInfoButton = true;
     public static boolean milkyPanorama = true;
+    public static boolean fixExtendedPotionIds = true;
     public static boolean terminalDepLoaderProgress = true;
     public static boolean fixEtFuturumBoatRendering = false;
     public static boolean fixEntityDismembermentEmptyParts = true;
@@ -183,6 +184,16 @@ public class Config {
                 Categories.miscTweaks,
                 milkyPanorama,
                 "Apply the vanilla title screen's milky gradient to panorama backgrounds.");
+
+            fixExtendedPotionIds = config
+                .get(
+                    Categories.miscTweaks,
+                    "fixExtendedPotionIds",
+                    true,
+                    "Keep potion IDs above 255 in effect packets with EndlessIDs and Ars Magica 2. "
+                        + "Disable to skip the startup check and its warning. Requires a restart.")
+                .setRequiresMcRestart(true)
+                .getBoolean();
 
             terminalDepLoaderProgress = config.getBoolean(
                 "terminalDepLoaderProgress",

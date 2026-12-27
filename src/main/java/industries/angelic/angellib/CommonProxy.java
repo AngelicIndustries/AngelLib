@@ -9,6 +9,7 @@ import industries.angelic.angellib.command.CommandDumpThaumonomicon;
 import industries.angelic.angellib.command.CommandReloadServerIcon;
 import industries.angelic.angellib.command.CommandWarpDim;
 import industries.angelic.angellib.compat.LoadedMods;
+import industries.angelic.angellib.compat.PotionPacketCompat;
 import industries.angelic.angellib.packet.PacketHandler;
 import industries.angelic.angellib.services.S00PacketServerInfoModifyService;
 import industries.angelic.angellib.services.fishing.FishingLootConfig;
@@ -72,6 +73,7 @@ public class CommonProxy {
 
     // postInit "Handle interaction with other mods, complete your setup based on this." (Remove if not needed)
     public void postInit(FMLPostInitializationEvent event) {
+        PotionPacketCompat.check();
         AngelLib.varInstanceCommon.postInitHook();
     }
 

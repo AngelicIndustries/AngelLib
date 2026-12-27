@@ -16,6 +16,12 @@ public enum Mixins implements IMixins {
             "minecraft.AccessorC00Handshake")
         .addClientMixins("minecraft.AccessorGuiScreen")
         .addServerMixins("minecraft.AccessorNetworkSystem")),
+    EXTENDED_POTION_IDS(new MixinBuilder("Preserve extended potion IDs in effect packets").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.ENDLESS_IDS)
+        .addCommonMixins(
+            "minecraft.MixinPotionEffectPacket",
+            "minecraft.MixinPotionRemovalPacket",
+            "minecraft.MixinPlayerPotionRemoval")),
     SESSION_TOKEN_OVERRIDE(new MixinBuilder("Override the session's access token").setPhase(Phase.EARLY)
         .addClientMixins("minecraft.SessionAccessTokenOverrideMixin")),
     GUI_OPEN_LOGGER(new MixinBuilder("Log the screens that open").setPhase(Phase.EARLY)
