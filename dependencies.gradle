@@ -40,7 +40,7 @@ dependencies {
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:Hodgepodge:2.8.38:dev")
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.9.42-GTNH:dev")
     runtimeOnlyNonPublishable("curse.maven:archaicfix-677782:6785842")
-    runtimeOnlyNonPublishable("com.github.GTNewHorizons:GTNHLib:0.12.27:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:GTNHLib:0.12.28:dev")
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:GTNH-Web-Map:0.4-beta-1:dev")
     runtimeOnlyNonPublishable("com.clear.clearmybackground:clearmybackground:1.0.4-1.7.10:dev")
     runtimeOnlyNonPublishable(rfg.deobf("maven.modrinth:carbon-config:jHDiwI2a")) // 1.7.10-2.0.3, needed by Salutation
