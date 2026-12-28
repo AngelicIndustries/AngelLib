@@ -122,21 +122,17 @@ tasks.named<JavaCompile>(curseForgeReplacementSourceSet.compileJavaTaskName).con
     options.annotationProcessorPath = configurations.named("annotationProcessor").get()
 }
 
-// gtnhgradle 2.0.36 and newer expand mcmod.info in processMcmodInfo, older versions in processResources
-val mcmodInfoTask = tasks.named(if ("processMcmodInfo" in tasks.names) "processMcmodInfo" else "processResources")
 val curseForgeMcmodInfoFile = layout.buildDirectory.file("generated/curseforgeResources/mcmod.info")
 val generateCurseForgeMcmodInfo = tasks.register("generateCurseForgeMcmodInfo") {
-    val processedMcmodInfo = layout.buildDirectory.file(
-        if (mcmodInfoTask.name == "processMcmodInfo") "generated/resources/mcmodInfo/mcmod.info" else "resources/main/mcmod.info",
-    )
+    // The expanded mcmod.info, from processMcmodInfo on gtnhgradle 2.0.36 and newer and from processResources before
+    val processedMcmodInfo = mainSourceSet.output.asFileTree.matching { include("mcmod.info") }
 
     notCompatibleWithConfigurationCache("Uses script-local JSON mutation for a generated CurseForge-only mcmod.info.")
-    dependsOn(mcmodInfoTask)
-    inputs.file(processedMcmodInfo)
+    inputs.files(processedMcmodInfo)
     outputs.file(curseForgeMcmodInfoFile)
 
     doLast {
-        val inputFile = processedMcmodInfo.get().asFile
+        val inputFile = processedMcmodInfo.singleFile
         val parsed = JsonSlurper().parse(inputFile) as MutableMap<*, *>
         val modList = parsed["modList"] as? List<*> ?: emptyList<Any>()
 
