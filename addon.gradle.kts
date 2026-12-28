@@ -122,12 +122,16 @@ tasks.named<JavaCompile>(curseForgeReplacementSourceSet.compileJavaTaskName).con
     options.annotationProcessorPath = configurations.named("annotationProcessor").get()
 }
 
+// gtnhgradle 2.0.36 and newer expand mcmod.info in processMcmodInfo, older versions in processResources
+val mcmodInfoTask = tasks.named(if ("processMcmodInfo" in tasks.names) "processMcmodInfo" else "processResources")
 val curseForgeMcmodInfoFile = layout.buildDirectory.file("generated/curseforgeResources/mcmod.info")
 val generateCurseForgeMcmodInfo = tasks.register("generateCurseForgeMcmodInfo") {
-    val processedMcmodInfo = layout.buildDirectory.file("resources/main/mcmod.info")
+    val processedMcmodInfo = layout.buildDirectory.file(
+        if (mcmodInfoTask.name == "processMcmodInfo") "generated/resources/mcmodInfo/mcmod.info" else "resources/main/mcmod.info",
+    )
 
     notCompatibleWithConfigurationCache("Uses script-local JSON mutation for a generated CurseForge-only mcmod.info.")
-    dependsOn(tasks.named("processResources"))
+    dependsOn(mcmodInfoTask)
     inputs.file(processedMcmodInfo)
     outputs.file(curseForgeMcmodInfoFile)
 
